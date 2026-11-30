@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Hub — এক প্ল্যাটফর্মে সব AI টুল</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e17; --bg2:#121729; --card:#161c30; --card-hover:#1d2540;
+    --border:#273352; --text:#e8ecf7; --muted:#8b96b5;
+    --accent:#6c7bff; --accent2:#a855f7; --gold:#f5c542;
+    --fav:#f5c542; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:radial-gradient(1200px 600px at 80% -10%,rgba(108,123,255,.18),transparent),radial-gradient(900px 500px at 0% 0%,rgba(168,85,247,.14),transparent),var(--bg);color:var(--text);font-family:'Hind Siliguri','Noto Sans Bengali','Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh}
+  header{padding:26px 28px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 18px rgba(108,123,255,.45)}
+  h1{font-size:1.35rem}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:.8rem;margin-top:2px}
+  .hbtns{display:flex;gap:10px}
+  button{font-family:inherit;cursor:pointer}
+  .btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:9px 16px;border-radius:10px;font-size:.85rem;transition:.2s}
+  .btn:hover{background:var(--card-hover);border-color:var(--accent)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;font-weight:600}
+  .toolbar{max-width:1200px;margin:0 auto;padding:6px 28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 14px 11px 40px;color:var(--text);font-size:.92rem;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .search::before{content:'🔍';position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.7}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:7px 14px;border-radius:999px;font-size:.8rem;transition:.2s}
+  .chip:hover{color:var(--text)}
+  .chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+  .recents{max-width:1200px;margin:14px auto 0;padding:0 28px}
+  .recents-bar{display:none;align-items:center;gap:8px;flex-wrap:wrap}
+  .recents-bar.show{display:flex}
+  .recents-bar .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .recent-pill{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:.78rem;color:var(--text);cursor:pointer;transition:.2s}
+  .recent-pill:hover{border-color:var(--accent)}
+  main{max-width:1200px;margin:16px auto 40px;padding:0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;cursor:pointer;transition:.2s;position:relative;display:flex;flex-direction:column;gap:8px}
+  .card:hover{transform:translateY(-4px);background:var(--card-hover);border-color:var(--accent);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .card .top{display:flex;align-items:center;gap:12px}
+  .icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .card h3{font-size:1rem}
+  .cat{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+  .card p{font-size:.8rem;color:var(--muted);line-height:1.45;flex:1}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+  .open-link{color:var(--accent);font-weight:600}
+  .star{position:absolute;top:12px;right:12px;background:none;border:none;font-size:1.05rem;color:#4a5578;transition:.2s;padding:4px}
+  .star.on{color:var(--fav)}
+  .star:hover{transform:scale(1.2)}
+  .tag-fav{font-size:.68rem;color:var(--gold)}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;grid-column:1/-1}
+  /* modal */
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(5,8,18,.72);z-index:50;align-items:center;justify-content:center;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--bg2);border:1px solid var(--border);border-radius:18px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;padding:26px}
+  .modal h2{font-size:1.1rem;margin-bottom:6px}
+  .modal .note{background:rgba(245,197,66,.09);border:1px solid rgba(245,197,66,.35);border-radius:10px;padding:12px 14px;font-size:.8rem;color:#f0d98a;line-height:1.55;margin:14px 0}
+  .modal label{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 5px}
+  .modal input,.modal select,.modal textarea{width:100%;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px 12px;color:var(--text);font-size:.88rem;outline:none;font-family:inherit}
+  .modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--accent)}
+  .row2{display:flex;gap:12px}
+  .row2>*{flex:1}
+  .chatlog{border:1px solid var(--border);border-radius:10px;background:var(--card);min-height:120px;max-height:240px;overflow-y:auto;padding:12px;margin-top:10px;font-size:.84rem;line-height:1.5}
+  .chatlog .msg{margin-bottom:10px}
+  .chatlog .msg b{color:var(--accent)}
+  .chatlog .err{color:#ff8080}
+  .status{font-size:.75rem;color:var(--muted);margin-top:6px;min-height:1em}
+  footer{max-width:1200px;margin:0 auto;padding:0 28px 34px;color:var(--muted);font-size:.75rem;line-height:1.6}
+  .modal .closerow{display:flex;justify-content:flex-end;margin-top:16px;gap:10px}
+  @media(max-width:560px){header{padding:20px 18px 10px}.toolbar,.recents,main,footer{padding-left:18px;padding-right:18px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+</head>
+<body>
+<!-- MN Tech.ai Global Switcher (GitHub Pages Phase - Until Dec 2, 2026) -->
+<div style="background: #0A0A0C; color: #f8fafc; padding: 8px 16px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid #D4AF37; position: sticky; top: 0; z-index: 9999;">
+  <strong style="color: #D4AF37;">⚡ MN Tech.ai Ecosystem:</strong>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <a href="https://mustafiz330352-sys.github.io/mntech-hub-dashboard/" style="color: #f8fafc; text-decoration: none;">Hub Pro</a> |
+    <a href="https://mustafiz330352-sys.github.io/aether-estates-ai/" style="color: #f8fafc; text-decoration: none;">AetherEstates</a> |
+    <a href="https://mustafiz330352-sys.github.io/novaestate-cre-erp/" style="color: #f8fafc; text-decoration: none;">NovaEstate ERP</a> |
+    <a href="https://mustafiz330352-sys.github.io/novaestate-cre-platform/" style="color: #f8fafc; text-decoration: none;">NovaEstate CRE</a> |
+    <a href="https://mustafiz330352-sys.github.io/commercial-real-estate-erp/" style="color: #f8fafc; text-decoration: none;">CRE ERP</a> |
+    <a href="https://mustafiz330352-sys.github.io/dubai-constructions/" style="color: #f8fafc; text-decoration: none;">Dubai Constructions</a> |
+    <a href="https://mustafiz330352-sys.github.io/dubai-real-estate-properties/" style="color: #f8fafc; text-decoration: none;">Dubai Properties</a> |
+    <a href="https://mustafiz330352-sys.github.io/sarah-jenkins-ottawa-realty/" style="color: #f8fafc; text-decoration: none;">Ottawa Realty</a> |
+    <a href="https://mustafiz330352-sys.github.io/dreamland-tours-en/" style="color: #D4AF37; text-decoration: none;">Dreamland (EN)</a> |
+    <a href="https://mustafiz330352-sys.github.io/dreamland-tours-bn/" style="color: #D4AF37; text-decoration: none;">ড্রিমল্যান্ড (বাংলা)</a>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="logo">⚡</div>
+    <div>
+      <h1>AI <span>Hub</span> — এক প্ল্যাটফর্মে, সব AI</h1>
+      <div class="sub">আপনার তালিকার ১৬টি AI টুল, এক ড্যাশবোর্ডে · <span id="count"></span></div>
+    </div>
+  </div>
+  <div class="hbtns">
+    <button class="btn" id="favFilterBtn">⭐ শুধু প্রিয়গুলো</button>
+    <button class="btn primary" id="settingsBtn">⚙️ সেটিংস → API কী</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="search"><input id="searchBox" type="text" placeholder="টুল খুঁজুন… (যেমন: grok, ছবি, অটোমেশন)"></div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="recents"><div class="recents-bar" id="recentsBar"><span class="lbl">সম্প্রতি খোলা:</span></div></div>
+
+<main><div class="grid" id="grid"></div></main>
+
+<footer>
+  <b>যেভাবে কাজ করে:</b> যেকোনো কার্ডে ক্লিক করলে সেই টুলের অফিসিয়াল ওয়েবসাইট নতুন ট্যাবে খুলবে। এই প্রোপ্রাইটারি AI সার্ভিসগুলো আইনত অন্য অ্যাপের ভেতরে এমবেড বা চালানো যায় না (বেশিরভাগই iframe ব্লক করে), তাই AI Hub সবগুলোর জন্য এক সার্চযোগ্য ঘর হিসেবে কাজ করে। আপনার নিজের API কী দিয়ে ⚙️ সেটিংস থেকে অ্যাপের ভেতরেই আসল চ্যাট করা সম্ভব (কী শুধু আপনার ব্রাউজারেই থাকে)।
+</footer>
+
+<!-- Settings / API chat modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2>⚙️ সেটিংস — ইউনিফায়েড AI চ্যাট (ঐচ্ছিক)</h2>
+    <div class="note">
+      ⚠️ <b>সৎ স্বীকারোক্তি:</b> AI Hub আইনত এই প্রোপ্রাইটারি AI সার্ভিসগুলো এমবেড বা চালাতে পারে না। এই চ্যাট বক্সটি <b>আপনার নিজের কী দিয়ে সরাসরি আপনার ব্রাউজার থেকে</b> প্রোভাইডারের অফিসিয়াল API-তে কল করে। কী শুধু আপনার ব্রাউজারের localStorage-এ থাকে — অন্য কোথাও পাঠানো হয় না। পরীক্ষার জন্য ব্রাউজার-ভিত্তিক API কল ঠিক আছে, তবে প্রোডাকশনের জন্য ব্যাকএন্ড প্রক্সি ব্যবহার করুন।
+    </div>
+    <label>প্রোভাইডার (ব্রাউজার থেকে চালানো যায় এমন API)</label>
+    <select id="provider">
+      <option value="gemini">Google Gemini API (aistudio.google.com → API কী নিন) — ফ্রি টিয়ার আছে</option>
+      <option value="openai">OpenAI API (platform.openai.com → API কী)</option>
+    </select>
+    <div class="row2">
+      <div><label>API কী</label><input id="apiKey" type="password" placeholder="আপনার কী পেস্ট করুন (শুধু লোকাল স্টোরেজে থাকে)"></div>
+      <div><label>মডেল</label><input id="model" placeholder="যেমন: gemini-2.0-flash / gpt-4o-mini"></div>
+    </div>
+    <label>আপনার বার্তা</label>
+    <textarea id="promptBox" rows="2" placeholder="যা খুশি জিজ্ঞাসা করুন…"></textarea>
+    <div class="chatlog" id="chatlog"><span style="color:var(--muted)">চ্যাট হিস্টোরি এখানে দেখা যাবে।</span></div>
+    <div class="status" id="status"></div>
+    <div class="closerow">
+      <button class="btn" id="clearKeysBtn">সংরক্ষিত কী মুছুন</button>
+      <button class="btn primary" id="sendBtn">পাঠান ➤</button>
+      <button class="btn" id="closeBtn">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOOLS=[
+ {n:"Genspark",c:"চ্যাট AI",u:"https://www.genspark.ai/",e:"⚡",g:"linear-gradient(135deg,#6c7bff,#a855f7)",d:"অল-ইন-ওয়ান AI ওয়ার্কস্পেস: স্লাইড, ডকুমেন্ট, রিসার্চ, কল এবং সুপার এজেন্ট।"},
+ {n:"ChatGPT",c:"চ্যাট AI",u:"https://chatgpt.com/",e:"💬",g:"linear-gradient(135deg,#10a37f,#0d8a6a)",d:"OpenAI-এর সহকারী — চ্যাট, লেখা, কোডিং, ছবি ও এজেন্টের জন্য।"},
+ {n:"Claude",c:"চ্যাট AI",u:"https://claude.ai/",e:"📜",g:"linear-gradient(135deg,#d97757,#b85c3d)",d:"Anthropic-এর সহকারী — লেখালেখি, বিশ্লেষণ ও কোডিংয়ে দুর্দান্ত।"},
+ {n:"Gemini",c:"চ্যাট AI",u:"https://gemini.google.com/",e:"✨",g:"linear-gradient(135deg,#4285f4,#9b72cb)",d:"Google-এর AI সহকারী, গভীর Google অ্যাপ ইন্টিগ্রেশনসহ।"},
+ {n:"Grok",c:"চ্যাট AI",u:"https://grok.com/",e:"🛰️",g:"linear-gradient(135deg,#232323,#5b6472)",d:"xAI-এর সহকারী — ওয়েব ও X থেকে রিয়েল-টাইম উত্তর।"},
+ {n:"Kimi",c:"চ্যাট AI",u:"https://www.kimi.com/en",e:"🌙",g:"linear-gradient(135deg,#7c3aed,#2563eb)",d:"Moonshot AI-এর সহকারী — দীর্ঘ কনটেক্সট, স্লাইড, কোডিং, রিসার্চ।"},
+ {n:"Microsoft Copilot",c:"চ্যাট AI",u:"https://copilot.com/",e:"🪟",g:"linear-gradient(135deg,#0078d4,#00b4ff)",d:"Microsoft-এর AI, Windows, Office ও ওয়েবে বিল্ট-ইন।"},
+ {n:"Perplexity",c:"AI সার্চ",u:"https://www.perplexity.ai/",e:"🔎",g:"linear-gradient(135deg,#20808d,#12b5bd)",d:"রিয়েল-টাইম, উৎসসহ উদ্ধৃত নির্ভুল উত্তর দেওয়া AI সার্চ ইঞ্জিন।"},
+ {n:"DALL·E 3",c:"ইমেজ জেনারেশন",u:"https://openai.com/index/dall-e-3/",e:"🎨",g:"linear-gradient(135deg,#0b7285,#e64980)",d:"OpenAI-এর টেক্সট-থেকে-ছবি মডেল — ChatGPT-এর ভেতরে ব্যবহৃত।"},
+ {n:"Midjourney",c:"ইমেজ জেনারেশন",u:"https://www.midjourney.com/",e:"🖼️",g:"linear-gradient(135deg,#111827,#374151)",d:"শিল্পসম্মত ছবি তৈরিতে শীর্ষ স্থানে থাকা স্বাধীন রিসার্চ ল্যাব।"},
+ {n:"Nano Banana",c:"ইমেজ জেনারেশন",u:"https://aistudio.google.com/models/nano-banana",e:"🍌",g:"linear-gradient(135deg,#f5c542,#f97316)",d:"Google Gemini-এর ছবি তৈরি ও এডিটিং মডেল (Nano Banana)।"},
+ {n:"Canva Magic Studio",c:"ডিজাইন",u:"https://www.canva.com/canva-ai/",e:"🌈",g:"linear-gradient(135deg,#00c4cc,#7d2ae8)",d:"Canva-র AI স্যুট: Magic Design, Magic Write, এডিট ও ব্র্যান্ড টুল।"},
+ {n:"Jasper",c:"মার্কেটিং",u:"https://www.jasper.ai/",e:"📈",g:"linear-gradient(135deg,#f5c542,#e07b39)",d:"মার্কেটিং কনটেন্ট ও ব্র্যান্ড ক্যাম্পেইনের জন্য বিশেষভাবে তৈরি AI প্ল্যাটফর্ম।"},
+ {n:"Zapier Agents",c:"অটোমেশন",u:"https://zapier.com/agents",e:"🤖",g:"linear-gradient(135deg,#ff4f00,#ff8a3d)",d:"৮,০০০+ অ্যাপ জুড়ে কাজ করা AI সহকারী — আপনি ঘুমালেও কাজ চলে।"},
+ {n:"n8n AI Agents",c:"অটোমেশন",u:"https://n8n.io/ai-agents/",e:"🔗",g:"linear-gradient(135deg,#ea4b71,#ff6b6b)",d:"AI এজেন্ট ও ২,০০০+ ইন্টিগ্রেশন একত্র করা ওপেন ওয়ার্কফ্লো অটোমেশন।"},
+ {n:"Google AI Studio",c:"ডেভ প্ল্যাটফর্ম",u:"https://aistudio.google.com/",e:"🧪",g:"linear-gradient(135deg,#4285f4,#34a853)",d:"Gemini API দিয়ে প্রম্পট থেকে প্রোডাকশনে যাওয়ার দ্রুততম পথ — ফ্রি টিয়ারসহ।"}
+];
+const CATS=["সব","চ্যাট AI","AI সার্চ","ইমেজ জেনারেশন","ডিজাইন","মার্কেটিং","অটোমেশন","ডেভ প্ল্যাটফর্ম"];
+let activeCat="সব", favOnly=false;
+let favs=JSON.parse(localStorage.getItem("aihub_favs")||"[]");
+let recents=JSON.parse(localStorage.getItem("aihub_recents")||"[]");
+
+const grid=document.getElementById("grid");
+document.getElementById("count").textContent=TOOLS.length+" tools";
+
+function saveFavs(){localStorage.setItem("aihub_favs",JSON.stringify(favs));}
+function saveRecents(){localStorage.setItem("aihub_recents",JSON.stringify(recents));}
+
+function renderRecents(){
+  const bar=document.getElementById("recentsBar");
+  bar.querySelectorAll(".recent-pill").forEach(p=>p.remove());
+  if(!recents.length){bar.classList.remove("show");return;}
+  bar.classList.add("show");
+  recents.slice(0,6).forEach(name=>{
+    const t=TOOLS.find(t=>t.n===name); if(!t)return;
+    const p=document.createElement("button");p.className="recent-pill";p.textContent="↻ "+t.n;
+    p.onclick=()=>openTool(t);bar.appendChild(p);  });
+}
+
+function openTool(t){
+  recents=[t.n,...recents.filter(x=>x!==t.n)].slice(0,8);saveRecents();renderRecents();
+  window.open(t.u,"_blank","noopener");
+}
+
+function render(){
+  const q=document.getElementById("searchBox").value.toLowerCase();
+  grid.innerHTML="";
+  let list=TOOLS.filter(t=>
+    (activeCat==="সব"||t.c===activeCat)&&
+    (!favOnly||favs.includes(t.n))&&
+    (t.n.toLowerCase().includes(q)||t.c.toLowerCase().includes(q)||t.d.toLowerCase().includes(q))
+  );
+  list.sort((a,b)=>(favs.includes(b.n)?1:0)-(favs.includes(a.n)?1:0));
+  if(!list.length){grid.innerHTML='<div class="empty">আপনার খোঁজার সাথে মেলে এমন কোনো টুল নেই 😕</div>';return;}
+  list.forEach(t=>{
+    const c=document.createElement("div");c.className="card";
+    c.innerHTML=`
+      <button class="star ${favs.includes(t.n)?"on":""}" title="প্রিয় হিসেবে চিহ্নিত করুন">★</button>
+      <div class="top">
+        <div class="icon" style="background:${t.g}">${t.e}</div>
+        <div><div class="cat">${t.c}</div><h3>${t.n} ${favs.includes(t.n)?'<span class="tag-fav">⭐</span>':""}</h3></div>
+      </div>
+      <p>${t.d}</p>
+      <div class="foot"><span>অফিসিয়াল সাইট নতুন ট্যাবে খোলে ↗</span><span class="open-link">খুলুন →</span></div>`;
+    c.onclick=e=>{if(e.target.classList.contains("star"))return;openTool(t);};
+    c.querySelector(".star").onclick=e=>{e.stopPropagation();
+      favs.includes(t.n)?favs=favs.filter(x=>x!==t.n):favs.push(t.n);
+      saveFavs();render();};
+    grid.appendChild(c);
+  });
+}
+
+CATS.forEach(cat=>{
+  const ch=document.createElement("button");ch.className="chip"+(cat==="সব"?" active":"");ch.textContent=cat;
+    ch.onclick=()=>{activeCat=cat;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));ch.classList.add("active");render();};
+  document.getElementById("chips").appendChild(ch);
+});
+document.getElementById("searchBox").addEventListener("input",render);
+document.getElementById("favFilterBtn").onclick=e=>{favOnly=!favOnly;e.target.style.borderColor=favOnly?"var(--fav)":"";e.target.textContent=favOnly?"⭐ প্রিয়গুলো দেখানো হচ্ছে":"⭐ শুধু প্রিয়গুলো";render();};
+
+/* ---------- Settings / API chat ---------- */
+const modalBg=document.getElementById("modalBg"),chatlog=document.getElementById("chatlog"),statusEl=document.getElementById("status");
+const apiKey=document.getElementById("apiKey"),modelIn=document.getElementById("model"),provider=document.getElementById("provider");
+apiKey.value=localStorage.getItem("aihub_key")||"";
+modelIn.value=localStorage.getItem("aihub_model")||(provider.value==="gemini"?"gemini-2.0-flash":"gpt-4o-mini");
+provider.onchange=()=>{modelIn.placeholder=provider.value==="gemini"?"gemini-2.0-flash":"gpt-4o-mini";modelIn.value=modelIn.placeholder;};
+document.getElementById("settingsBtn").onclick=()=>modalBg.classList.add("open");
+document.getElementById("closeBtn").onclick=()=>modalBg.classList.remove("open");
+modalBg.onclick=e=>{if(e.target===modalBg)modalBg.classList.remove("open");};
+document.getElementById("clearKeysBtn").onclick=()=>{localStorage.removeItem("aihub_key");apiKey.value="";statusEl.textContent="সংরক্ষিত কী মুছে ফেলা হয়েছে।";};
+
+function addMsg(who,txt,cls=""){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML="<b>"+who+":</b> "+txt;chatlog.appendChild(d);chatlog.scrollTop=chatlog.scrollHeight;}
+
+document.getElementById("sendBtn").onclick=async()=>{
+  const key=apiKey.value.trim(),prompt=document.getElementById("promptBox").value.trim();
+  localStorage.setItem("aihub_key",key);localStorage.setItem("aihub_model",modelIn.value.trim());
+  if(!prompt)return;
+  if(!key){statusEl.innerHTML='<span class="err">Please paste an API key first (see links in the note above).</span>';return;}
+  statusEl.textContent="ভাবছি…";addMsg("আপনি",prompt);document.getElementById("promptBox").value="";
+  const model=modelIn.value.trim()||(provider.value==="gemini"?"gemini-2.0-flash":"gpt-4o-mini");
+  try{
+    let reply;
+    if(provider.value==="gemini"){
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+      const j=await r.json();
+      reply=j?.candidates?.[0]?.content?.parts?.[0]?.text||("Error: "+JSON.stringify(j.error?.message||j));
+    }else{
+      const r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model,messages:[{role:"user",content:prompt}]})});
+      const j=await r.json();
+      reply=j?.choices?.[0]?.message?.content||("Error: "+JSON.stringify(j.error?.message||j));
+    }
+    addMsg(model,reply);statusEl.textContent="";
+    }catch(err){addMsg("সিস্টেম","নেটওয়ার্ক/ব্রাউজার সমস্যা: "+err.message,'err');statusEl.textContent="";}
+};
+
+renderRecents();render();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

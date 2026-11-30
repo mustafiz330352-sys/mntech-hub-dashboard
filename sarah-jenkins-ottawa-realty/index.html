@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's Your Ottawa Home Worth? | Free Home Valuation</title>
+  <meta name="description" content="Find out what your Ottawa home is worth in today's market. Get a free, accurate, no-obligation Comparative Market Analysis from a licensed Ottawa REALTOR®." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- =========================================================
+       GOOGLE ANALYTICS 4 (GA4) - Replace G-XXXXXXXXXX with ID
+  ========================================================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- =========================================================
+       META PIXEL - Replace YOUR_PIXEL_ID with client's Pixel ID
+  ========================================================== -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f59e0b;
+      cursor: pointer;
+      border: 2px solid #0f172a;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-500 selection:text-white">
+<!-- MN Tech.ai Global Switcher (GitHub Pages Phase - Until Dec 2, 2026) -->
+<div style="background: #0A0A0C; color: #f8fafc; padding: 8px 16px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid #D4AF37;">
+  <strong style="color: #D4AF37;">⚡ MN Tech.ai Ecosystem:</strong>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <a href="https://mustafiz330352-sys.github.io/mntech-hub-dashboard/" style="color: #f8fafc; text-decoration: none;">Hub Pro</a> |
+    <a href="https://mustafiz330352-sys.github.io/aether-estates-ai/" style="color: #f8fafc; text-decoration: none;">AetherEstates</a> |
+    <a href="https://mustafiz330352-sys.github.io/novaestate-cre-erp/" style="color: #f8fafc; text-decoration: none;">NovaEstate ERP</a> |
+    <a href="https://mustafiz330352-sys.github.io/novaestate-cre-platform/" style="color: #f8fafc; text-decoration: none;">NovaEstate CRE</a> |
+    <a href="https://mustafiz330352-sys.github.io/commercial-real-estate-erp/" style="color: #f8fafc; text-decoration: none;">CRE ERP</a> |
+    <a href="https://mustafiz330352-sys.github.io/dubai-constructions/" style="color: #f8fafc; text-decoration: none;">Dubai Constructions</a> |
+    <a href="https://mustafiz330352-sys.github.io/dubai-real-estate-properties/" style="color: #f8fafc; text-decoration: none;">Dubai Properties</a> |
+    <a href="https://mustafiz330352-sys.github.io/sarah-jenkins-ottawa-realty/" style="color: #f8fafc; text-decoration: none;">Ottawa Realty</a> |
+    <a href="https://mustafiz330352-sys.github.io/dreamland-tours-en/" style="color: #D4AF37; text-decoration: none;">Dreamland (EN)</a> |
+    <a href="https://mustafiz330352-sys.github.io/dreamland-tours-bn/" style="color: #D4AF37; text-decoration: none;">ড্রিমল্যান্ড (বাংলা)</a>
+  </div>
+</div>
+  <!-- TOP COMPLIANCE BAR (RECO Requirement: Brokerage & Designation prominently displayed) -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-amber-500 flex items-center justify-center font-heading font-bold text-slate-950 text-sm tracking-tight shrink-0">
+          OTW
+        </div>
+        <div>
+          <p class="font-heading font-bold text-sm sm:text-base leading-tight">Sarah Jenkins, <span class="text-amber-400 font-normal text-xs sm:text-sm">Sales Representative</span></p>
+          <p class="text-[11px] sm:text-xs text-slate-400">Capital Premier Realty Inc., Brokerage</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#market-tools" class="hidden md:inline-block text-xs font-medium text-slate-300 hover:text-amber-400 transition">Market Data</a>
+        <a href="#faq" class="hidden md:inline-block text-xs font-medium text-slate-300 hover:text-amber-400 transition">Seller FAQ</a>
+        <a href="#valuation-form" class="inline-flex items-center px-3.5 sm:px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm transition">
+          Get Free Valuation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LANDING PAGE VIEW -->
+  <main id="landing-view">
+    
+    <!-- HERO SECTION (Clear Headline + Single Main CTA + Lead Form) -->
+    <section class="relative bg-slate-900 text-white overflow-hidden">
+      <div class="absolute inset-0">
+        <img 
+          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" 
+          alt="Luxury Ottawa Residential Home" 
+          class="w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-900/90 to-slate-900"></div>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-22 lg:py-26">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <span class="inline-block py-1 px-3 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-5">
+              Ottawa &amp; Nepean Real Estate Market Report
+            </span>
+            <h1 class="font-heading text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12] mb-6">
+              What’s Your <span class="text-amber-400">Ottawa Home</span> Worth Right Now?
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Automated online calculators miss neighborhood nuances, renovations, and buyer demand. Get a custom, data-backed home valuation prepared by a local Ottawa specialist—100% free and with zero obligation.
+            </p>
+
+            <!-- Single Main CTA Button -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#valuation-form" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold text-base sm:text-lg shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5 text-center">
+                Get My Free Home Valuation →
+              </a>
+            </div>
+
+            <!-- Quick Trust Metrics -->
+            <div class="mt-10 pt-8 border-t border-slate-800 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+              <div>
+                <p class="font-heading font-bold text-xl sm:text-2xl text-white">24 Hrs</p>
+                <p class="text-xs text-slate-400">Custom Report Delivery</p>
+              </div>
+              <div>
+                <p class="font-heading font-bold text-xl sm:text-2xl text-white">100% Free</p>
+                <p class="text-xs text-slate-400">No Pressure or Obligation</p>
+              </div>
+              <div>
+                <p class="font-heading font-bold text-xl sm:text-2xl text-white">OREB MLS®</p>
+                <p class="text-xs text-slate-400">Hyper-Local Sold Data</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Lead Capture Card -->
+          <div id="valuation-form" class="lg:col-span-5">
+            <div class="bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-200">
+              <div class="mb-5">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Request Your Home Value</h2>
+                  <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Free CMA</span>
+                </div>
+                <p class="text-sm text-slate-600 mt-1">Enter your property details below for an accurate market evaluation.</p>
+              </div>
+
+              <form id="leadForm" class="space-y-3.5">
+                <div>
+                  <label for="property_address" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Property Address *</label>
+                  <input 
+                    type="text" 
+                    id="property_address" 
+                    name="property_address" 
+                    required 
+                    placeholder="e.g., 142 Wellington St, Ottawa, ON"
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="full_name" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Full Name *</label>
+                  <input 
+                    type="text" 
+                    id="full_name" 
+                    name="full_name" 
+                    required 
+                    placeholder="Your Name"
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm transition"
+                  />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Email Address *</label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      name="email" 
+                      required 
+                      placeholder="you@example.com"
+                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm transition"
+                    />
+                  </div>
+                  <div>
+                    <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Phone Number *</label>
+                    <input 
+                      type="tel" 
+                      id="phone" 
+                      name="phone" 
+                      required 
+                      placeholder="(613) 555-0199"
+                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm transition"
+                    />
+                  </div>
+                </div>
+
+                <!-- Optional Selling Timeline Selector -->
+                <div>
+                  <label for="timeline" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1">Thinking of Selling? (Optional)</label>
+                  <select id="timeline" name="timeline" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm bg-white">
+                    <option value="Just curious about my home value">Just curious about my home value</option>
+                    <option value="Within 1–3 months">Within 1–3 months</option>
+                    <option value="Within 3–6 months">Within 3–6 months</option>
+                    <option value="6+ months / Planning ahead">6+ months / Planning ahead</option>
+                  </select>
+                </div>
+
+                <!-- CASL & RECO Mandatory Explicit Consent Checkbox -->
+                <div class="pt-1">
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input 
+                      type="checkbox" 
+                      id="casl_consent" 
+                      name="casl_consent" 
+                      required 
+                      class="mt-1 w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500 shrink-0"
+                    />
+                    <span class="text-[11px] text-slate-600 leading-relaxed">
+                      I consent to receive my home valuation report and real estate updates via email, phone, or SMS from <strong>Sarah Jenkins, Sales Representative</strong> at <strong>Capital Premier Realty Inc., Brokerage</strong>. I understand I can unsubscribe at any time in accordance with CASL. *
+                    </span>
+                  </label>
+                </div>
+
+                <button 
+                  type="submit" 
+                  id="submitBtn"
+                  class="w-full py-3.5 px-6 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Send My Free Valuation</span>
+                </button>
+                <p class="text-[11px] text-center text-slate-500">
+                  🔒 Strictly confidential. Instant email confirmation sent upon submit.
+                </p>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 1: HOW IT WORKS (3-STEP CLARITY) -->
+    <section class="py-14 bg-white border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">Simple 3-Step Process</p>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">How Your Custom Valuation Works</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 font-heading font-extrabold flex items-center justify-center shrink-0 text-lg">1</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-slate-900 mb-1">Share Your Address</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Submit your Ottawa property address and contact info in 30 seconds. No home visit required.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 font-heading font-extrabold flex items-center justify-center shrink-0 text-lg">2</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-slate-900 mb-1">Local MLS® Comp Analysis</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">I review recent sold properties, active competition, and buyer demand specific to your street.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 font-heading font-extrabold flex items-center justify-center shrink-0 text-lg">3</div>
+            <div>
+              <h3 class="font-heading font-bold text-base text-slate-900 mb-1">Receive Your Price Range</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Get a clear, easy-to-read valuation report in your inbox within 24 hours—zero sales pressure.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 2: INTERACTIVE OTTAWA NEIGHBORHOOD PULSE & NET PROCEEDS CALCULATOR -->
+    <section id="market-tools" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Interactive Ottawa Seller Tools</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Explore Local Market Trends &amp; Net Equity</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">Select your Ottawa neighborhood for live market benchmarks or estimate your net sale proceeds.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          
+          <!-- Tool A: Ottawa Neighborhood Market Pulse -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-heading font-bold text-lg text-slate-900">Ottawa Neighborhood Market Pulse</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">OREB Data</span>
+              </div>
+              
+              <!-- Neighborhood Pills -->
+              <div class="flex flex-wrap gap-2 mb-6" id="neighborhood-tabs">
+                <button type="button" onclick="selectArea('Kanata')" class="area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 text-white cursor-pointer transition">Kanata</button>
+                <button type="button" onclick="selectArea('Nepean')" class="area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Nepean</button>
+                <button type="button" onclick="selectArea('Westboro')" class="area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Westboro</button>
+                <button type="button" onclick="selectArea('Barrhaven')" class="area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Barrhaven</button>
+                <button type="button" onclick="selectArea('Orleans')" class="area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Orléans</button>
+                <button type="button" onclick="selectArea('Downtown')" class="area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Centretown / Glebe</button>
+              </div>
+
+              <!-- Dynamic Stats Grid -->
+              <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+                <div>
+                  <p class="text-[11px] uppercase font-semibold text-slate-500">Avg. Sold Price</p>
+                  <p id="stat-price" class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 mt-0.5">$748,500</p>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase font-semibold text-slate-500">Avg. Days on Mkt</p>
+                  <p id="stat-dom" class="font-heading font-extrabold text-lg sm:text-xl text-slate-900 mt-0.5">19 Days</p>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase font-semibold text-slate-500">12-Mo Trend</p>
+                  <p id="stat-trend" class="font-heading font-extrabold text-lg sm:text-xl text-emerald-600 mt-0.5">+4.2%</p>
+                </div>
+              </div>
+
+              <p id="stat-note" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                Strong family buyer demand in Kanata Lakes &amp; Beaverbrook for detached 2-storey homes and renovated townhomes.
+              </p>
+            </div>
+
+            <button type="button" onclick="prefillNeighborhood()" class="w-full py-3 px-4 rounded-xl border-2 border-slate-900 hover:bg-slate-900 hover:text-white text-slate-900 font-heading font-bold text-sm transition cursor-pointer">
+              Get Exact Report for My <span id="stat-btn-area">Kanata</span> Home →
+            </button>
+          </div>
+
+          <!-- Tool B: Seller Net Proceeds Estimator -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-heading font-bold text-lg text-slate-900">Quick Seller Net Proceeds Estimator</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-700">Interactive</span>
+              </div>
+
+              <div class="space-y-4 mb-6">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+                    <span>Estimated Sale Price</span>
+                    <span id="calc-price-display" class="text-amber-600 font-bold text-sm">$750,000</span>
+                  </div>
+                  <input type="range" id="calc-price" min="350000" max="2000000" step="10000" value="750000" oninput="updateNetCalc()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+                    <span>Remaining Mortgage Balance</span>
+                    <span id="calc-mortgage-display" class="text-slate-900 font-bold text-sm">$320,000</span>
+                  </div>
+                  <input type="range" id="calc-mortgage" min="0" max="1500000" step="10000" value="320000" oninput="updateNetCalc()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="bg-slate-950 text-white rounded-xl p-5 mb-4">
+                <div class="flex justify-between items-center pb-3 mb-3 border-b border-slate-800 text-xs text-slate-400">
+                  <span>Est. Closing, Legal &amp; Brokerage Fees (~5.3% incl. HST)</span>
+                  <span id="calc-fees">-$39,750</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm font-medium text-slate-300">Estimated Cash in Pocket:</span>
+                  <span id="calc-net" class="font-heading font-extrabold text-2xl text-amber-400">$390,250</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500">
+              *For planning purposes only. Request your custom valuation above for a complete net sheet tailored to your property.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST SECTION: AGENT BIO, HEADSHOT, BROKERAGE & TESTIMONIALS -->
+    <section class="py-16 sm:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        
+        <!-- Agent Profile Card -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-10 lg:p-12 mb-16">
+          <div class="grid md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-4 flex flex-col items-center text-center">
+              <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" 
+                alt="Sarah Jenkins - Ottawa Real Estate Agent" 
+                class="w-44 h-44 sm:w-52 sm:h-52 rounded-2xl object-cover shadow-md border-4 border-white mb-4"
+              />
+              <!-- Brokerage Logo & Badge -->
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-white border border-slate-200 shadow-xs">
+                <div class="w-6 h-6 rounded bg-slate-950 text-amber-400 font-heading font-bold text-[10px] flex items-center justify-center">CPR</div>
+                <span class="text-xs font-bold text-slate-800">Capital Premier Realty Inc., Brokerage</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-8 text-center md:text-left">
+              <p class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Your Local Ottawa Advisor</p>
+              <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mb-1">Sarah Jenkins</h2>
+              <p class="text-sm font-medium text-slate-500 mb-5">Licensed Sales Representative • Ottawa, Kanata, Nepean &amp; Barrhaven</p>
+              
+              <p class="text-slate-700 leading-relaxed mb-4">
+                Selling your home is one of the biggest financial decisions you will make. With deep roots in the National Capital Region, I combine live Ottawa Real Estate Board (OREB) comparable sales data with neighborhood-specific buyer trends to give you an honest, accurate picture of your property's market value.
+              </p>
+              <p class="text-slate-700 leading-relaxed mb-6">
+                Whether you are planning to list this season or simply curious about your home equity, I provide clear numbers without high-pressure sales tactics.
+              </p>
+
+              <div class="flex flex-wrap justify-center md:justify-start gap-6 text-sm font-semibold text-slate-800">
+                <span>✓ RECO Registered</span>
+                <span>✓ CREA &amp; OREB Member</span>
+                <span>✓ Strategic Seller Marketing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Testimonials -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">What Ottawa Homeowners Say</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Real results from sellers across Ottawa neighborhoods.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+            <div class="text-amber-500 text-sm mb-3">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              "Sarah's valuation was spot-on and much more detailed than the automated estimates we saw online. We sold in Nepean above asking within 6 days!"
+            </p>
+            <p class="font-heading font-bold text-sm text-slate-900">— Mark &amp; Claire T.</p>
+            <p class="text-xs text-slate-500">Sold in Nepean, Ottawa</p>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+            <div class="text-amber-500 text-sm mb-3">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              "Requested a free home worth report just to plan our downsizing. Zero pressure, super informative, and when we were ready 4 months later, she handled everything."
+            </p>
+            <p class="font-heading font-bold text-sm text-slate-900">— David R.</p>
+            <p class="text-xs text-slate-500">Sold in Kanata Lakes</p>
+          </div>
+
+          <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+            <div class="text-amber-500 text-sm mb-3">★★★★★</div>
+            <p class="text-slate-700 text-sm leading-relaxed mb-4">
+              "Clear communication from day one. Her breakdown of recent comparable sales in Westboro gave us total confidence in our pricing strategy."
+            </p>
+            <p class="font-heading font-bold text-sm text-slate-900">— Priya &amp; Samir K.</p>
+            <p class="text-xs text-slate-500">Sold in Westboro, Ottawa</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NEW FEATURE 3: OTTAWA HOME SELLER FAQ ACCORDION -->
+    <section id="faq" class="py-16 bg-slate-50 border-t border-slate-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">Frequently Asked Questions</h2>
+          <p class="text-sm text-slate-600 mt-2">Answers for Ottawa homeowners considering a sale.</p>
+        </div>
+
+        <div class="space-y-3">
+          <details class="group bg-white rounded-xl border border-slate-200 p-5 cursor-pointer" open>
+            <summary class="font-heading font-bold text-sm sm:text-base text-slate-900 flex items-center justify-between list-none">
+              <span>Is this home valuation really free, and am I obligated to list?</span>
+              <span class="text-amber-600 font-bold group-open:rotate-45 transition-transform text-xl">+</span>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Yes, 100% free with zero obligation. Many Ottawa homeowners request a report 6 to 12 months before moving simply to understand their equity and plan ahead.
+            </p>
+          </details>
+
+          <details class="group bg-white rounded-xl border border-slate-200 p-5 cursor-pointer">
+            <summary class="font-heading font-bold text-sm sm:text-base text-slate-900 flex items-center justify-between list-none">
+              <span>How is this different from automated online home value calculators?</span>
+              <span class="text-amber-600 font-bold group-open:rotate-45 transition-transform text-xl">+</span>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Automated algorithms can't see your finished basement, kitchen upgrades, lot privacy, or micro-neighborhood school zones. I personally analyze live OREB MLS® sold comparables to give you an accurate human valuation.
+            </p>
+          </details>
+
+          <details class="group bg-white rounded-xl border border-slate-200 p-5 cursor-pointer">
+            <summary class="font-heading font-bold text-sm sm:text-base text-slate-900 flex items-center justify-between list-none">
+              <span>Do you need to come inside my house to give an estimate?</span>
+              <span class="text-amber-600 font-bold group-open:rotate-45 transition-transform text-xl">+</span>
+            </summary>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Not at all. I can prepare an accurate initial market value range remotely using MLS® records and neighborhood sales. If you later decide you'd like an in-person walkthrough to fine-tune pricing, we can arrange that on your schedule.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DEDICATED THANK-YOU PAGE STATE (Triggered on Form Submission) -->
+  <section id="thank-you-view" class="hidden min-h-[75vh] flex items-center justify-center px-4 py-16 bg-slate-50">
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-xl border border-slate-200 p-8 sm:p-10 text-center">
+      <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-6 text-3xl font-bold">
+        ✓
+      </div>
+      <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+        Thank You, <span id="ty-name">Homeowner</span>!
+      </h1>
+      <p class="text-slate-600 text-base leading-relaxed mb-6">
+        We have received your valuation request for <strong id="ty-address" class="text-slate-900">your Ottawa property</strong>. An automatic confirmation email is on its way to <strong id="ty-email" class="text-slate-900">your inbox</strong>, and I have been notified immediately.
+      </p>
+      <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-left text-sm text-slate-700 mb-8 space-y-2">
+        <p class="font-semibold text-slate-900">What happens next?</p>
+        <p>1. I review active, pending, and recently sold OREB MLS® listings near your address.</p>
+        <p>2. You will receive your custom Comparative Market Analysis within 24 hours.</p>
+      </div>
+      <button onclick="resetPage()" class="text-sm font-semibold text-amber-600 hover:text-amber-700 underline cursor-pointer">
+        ← Return to Home Valuation Page
+      </button>
+    </div>
+  </section>
+
+  <!-- RECO & CASL COMPLIANT FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <p class="text-white font-heading font-bold text-sm">Sarah Jenkins, Sales Representative</p>
+          <p class="text-slate-300 font-medium">Capital Premier Realty Inc., Brokerage</p>
+          <p class="mt-1">1000 Innovation Drive, Suite 400, Ottawa, ON K2K 3E7 • Office: (613) 555-0100</p>
+        </div>
+        <div class="text-left sm:text-right">
+          <p class="text-slate-300 font-semibold">Independently Owned &amp; Operated</p>
+          <p>Licensed under the Real Estate Council of Ontario (RECO)</p>
+          <!-- Agent Lead Viewer Toggle for Demo & Walkthrough -->
+          <button onclick="toggleLeadDrawer()" class="mt-2 inline-flex items-center gap-1.5 text-[11px] text-amber-400 hover:text-amber-300 underline cursor-pointer">
+            Agent Lead Log (<span id="lead-count-badge">0</span>)
+          </button>
+        </div>
+      </div>
+      <p class="leading-relaxed text-slate-500">
+        <strong>RECO Disclaimer:</strong> Not intended to solicit buyers or sellers currently under contract with another brokerage. All property valuations provided are estimates based on current Ottawa market data and do not constitute a formal bank appraisal.
+      </p>
+      <p class="text-slate-500">
+        <strong>CASL Compliance:</strong> By submitting your contact details, you expressly consent to receive electronic communications regarding your property valuation. You may withdraw consent at any time. © 2026 Capital Premier Realty Inc., Brokerage. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- NEW FEATURE 4: AGENT LEAD VIEWER MODAL (Great for Client Video Walkthrough) -->
+  <div id="lead-drawer" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
+        <div>
+          <h3 class="font-heading font-bold text-lg text-slate-900">Captured Seller Leads (Live Demo Log)</h3>
+          <p class="text-xs text-slate-500">Submissions also trigger instant Email/SMS notifications &amp; lead auto-reply.</p>
+        </div>
+        <button onclick="toggleLeadDrawer()" class="text-slate-400 hover:text-slate-700 font-bold text-xl cursor-pointer">✕</button>
+      </div>
+      <div id="lead-list" class="max-h-72 overflow-y-auto space-y-3 mb-5 text-sm">
+        <p class="text-slate-500 text-center py-6">No test leads submitted yet. Submit the form on the page to test!</p>
+      </div>
+      <div class="flex justify-between items-center pt-3 border-t border-slate-200">
+        <button onclick="exportLeadsCSV()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 cursor-pointer">
+          Download CSV
+        </button>
+        <button onclick="toggleLeadDrawer()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100 cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS: MARKET DATA, NET CALCULATOR, FORM & LEAD LOG -->
+  <script>
+    // 1. Ottawa Neighborhood Data
+    const ottawaAreas = {
+      Kanata: {
+        price: "$748,500",
+        dom: "19 Days",
+        trend: "+4.2%",
+        note: "Strong family buyer demand in Kanata Lakes & Beaverbrook for detached 2-storey homes and renovated townhomes."
+      },
+      Nepean: {
+        price: "$689,000",
+        dom: "21 Days",
+        trend: "+3.8%",
+        note: "Steady demand across Centrepointe, Craig Henry, and Bells Corners driven by proximity to transit and Algonquin College."
+      },
+      Westboro: {
+        price: "$1,125,000",
+        dom: "16 Days",
+        trend: "+5.1%",
+        note: "High competition for infill detached homes and modern semis near Wellington West & Richmond Road amenities."
+      },
+      Barrhaven: {
+        price: "$695,400",
+        dom: "22 Days",
+        trend: "+3.5%",
+        note: "Active move-up market for 3- and 4-bedroom detached homes in Half Moon Bay and Stonebridge."
+      },
+      Orleans: {
+        price: "$652,000",
+        dom: "24 Days",
+        trend: "+3.9%",
+        note: "Strong value appeal in Chapel Hill, Avalon, and Fallingbrook with quick absorption for turnkey properties."
+      },
+      Downtown: {
+        price: "$845,000",
+        dom: "25 Days",
+        trend: "+2.9%",
+        note: "Consistent buyer interest in The Glebe, Old Ottawa South, and Golden Triangle character homes."
+      }
+    };
+
+    let currentArea = "Kanata";
+
+    function selectArea(area) {
+      currentArea = area;
+      const data = ottawaAreas[area];
+      document.getElementById('stat-price').textContent = data.price;
+      document.getElementById('stat-dom').textContent = data.dom;
+      document.getElementById('stat-trend').textContent = data.trend;
+      document.getElementById('stat-note').textContent = data.note;
+      document.getElementById('stat-btn-area').textContent = area;
+
+      document.querySelectorAll('.area-btn').forEach(btn => {
+        if (btn.textContent.includes(area) || (area === 'Downtown' && btn.textContent.includes('Centretown'))) {
+          btn.className = "area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 text-white cursor-pointer transition";
+        } else {
+          btn.className = "area-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition";
+        }
+      });
+    }
+
+    function prefillNeighborhood() {
+      const addressInput = document.getElementById('property_address');
+      if (!addressInput.value) {
+        addressInput.value = `${currentArea}, Ottawa, ON`;
+      }
+      document.getElementById('valuation-form').scrollIntoView({ behavior: 'smooth' });
+      addressInput.focus();
+    }
+
+    // 2. Seller Net Proceeds Calculator
+    function updateNetCalc() {
+      const price = parseInt(document.getElementById('calc-price').value, 10);
+      const mortgage = parseInt(document.getElementById('calc-mortgage').value, 10);
+      const fees = Math.round(price * 0.053);
+      const net = Math.max(0, price - mortgage - fees);
+
+      document.getElementById('calc-price-display').textContent = "$" + price.toLocaleString();
+      document.getElementById('calc-mortgage-display').textContent = "$" + mortgage.toLocaleString();
+      document.getElementById('calc-fees').textContent = "-$" + fees.toLocaleString();
+      document.getElementById('calc-net').textContent = "$" + net.toLocaleString();
+    }
+
+    // 3. Lead Form Submission, Webhook & Local Demo Log
+    const leadForm = document.getElementById('leadForm');
+    const landingView = document.getElementById('landing-view');
+    const thankYouView = document.getElementById('thank-you-view');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const FORM_ENDPOINT = "https://api.web3forms.com/submit"; 
+    const ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
+    function getStoredLeads() {
+      return JSON.parse(localStorage.getItem('ottawa_seller_leads') || '[]');
+    }
+
+    function updateLeadBadge() {
+      document.getElementById('lead-count-badge').textContent = getStoredLeads().length;
+    }
+    updateLeadBadge();
+
+    leadForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const fullName = document.getElementById('full_name').value.trim();
+      const address = document.getElementById('property_address').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const timeline = document.getElementById('timeline').value;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Processing Request...</span>';
+
+      try {
+        if (ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
+          await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: ACCESS_KEY,
+              subject: `New Ottawa Home Valuation Lead: ${address}`,
+              name: fullName,
+              email: email,
+              phone: phone,
+              property_address: address,
+              timeline: timeline,
+              casl_consent: "Confirmed"
+            })
+          });
+        }
+
+        // Save to local demo log so client can inspect leads in walkthrough
+        const leads = getStoredLeads();
+        leads.unshift({
+          date: new Date().toLocaleString(),
+          name: fullName,
+          email: email,
+          phone: phone,
+          address: address,
+          timeline: timeline
+        });
+        localStorage.setItem('ottawa_seller_leads', JSON.stringify(leads));
+        updateLeadBadge();
+
+        // Fire Meta Pixel & Google Analytics Lead Conversion Events
+        if (typeof fbq === 'function') {
+          fbq('track', 'Lead', { content_name: 'Ottawa Home Valuation' });
+        }
+        if (typeof gtag === 'function') {
+          gtag('event', 'generate_lead', { event_category: 'Seller Lead', event_label: address });
+        }
+
+        document.getElementById('ty-name').textContent = fullName.split(' ')[0];
+        document.getElementById('ty-address').textContent = address;
+        document.getElementById('ty-email').textContent = email;
+        
+        landingView.classList.add('hidden');
+        thankYouView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (error) {
+        alert("There was an issue submitting your request. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Send My Free Valuation</span>';
+      }
+    });
+
+    function resetPage() {
+      leadForm.reset();
+      thankYouView.classList.add('hidden');
+      landingView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLeadDrawer() {
+      const drawer = document.getElementById('lead-drawer');
+      const list = document.getElementById('lead-list');
+      drawer.classList.toggle('hidden');
+
+      if (!drawer.classList.contains('hidden')) {
+        const leads = getStoredLeads();
+        if (leads.length === 0) {
+          list.innerHTML = '<p class="text-slate-500 text-center py-6">No test leads submitted yet. Fill out the form on the page to see how leads appear here!</p>';
+        } else {
+          list.innerHTML = leads.map(l => `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>${l.name} — ${l.address}</span>
+                <span class="text-[11px] font-normal text-slate-500">${l.date}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">Email: ${l.email} • Phone: ${l.phone} • Timeline: ${l.timeline}</p>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function exportLeadsCSV() {
+      const leads = getStoredLeads();
+      if (!leads.length) return alert("No leads to export yet.");
+      const csv = "Date,Name,Email,Phone,Address,Timeline\n" + leads.map(l => 
+        `"${l.date}","${l.name}","${l.email}","${l.phone}","${l.address}","${l.timeline}"`
+      ).join("\n");
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = "ottawa-seller-leads.csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>

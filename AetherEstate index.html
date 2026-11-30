@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherEstates.ai — Modern Real Estate Rental, Leasing & AI Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .gradient-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+<!-- MN Tech.ai Global Switcher (GitHub Pages Phase - Until Dec 2, 2026) -->
+<div style="background: #0A0A0C; color: #f8fafc; padding: 8px 16px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 1px solid #D4AF37;">
+  <strong style="color: #D4AF37;">⚡ MN Tech.ai Ecosystem:</strong>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <a href="https://mustafiz330352-sys.github.io/mntech-hub-dashboard/" style="color: #f8fafc; text-decoration: none;">Hub Pro</a> |
+    <a href="https://mustafiz330352-sys.github.io/aether-estates-ai/" style="color: #f8fafc; text-decoration: none;">AetherEstates</a> |
+    <a href="https://mustafiz330352-sys.github.io/novaestate-cre-erp/" style="color: #f8fafc; text-decoration: none;">NovaEstate ERP</a> |
+    <a href="https://mustafiz330352-sys.github.io/novaestate-cre-platform/" style="color: #f8fafc; text-decoration: none;">NovaEstate CRE</a> |
+    <a href="https://mustafiz330352-sys.github.io/commercial-real-estate-erp/" style="color: #f8fafc; text-decoration: none;">CRE ERP</a> |
+    <a href="https://mustafiz330352-sys.github.io/dubai-constructions/" style="color: #f8fafc; text-decoration: none;">Dubai Constructions</a> |
+    <a href="https://mustafiz330352-sys.github.io/dubai-real-estate-properties/" style="color: #f8fafc; text-decoration: none;">Dubai Properties</a> |
+    <a href="https://mustafiz330352-sys.github.io/sarah-jenkins-ottawa-realty/" style="color: #f8fafc; text-decoration: none;">Ottawa Realty</a> |
+    <a href="https://mustafiz330352-sys.github.io/dreamland-tours-en/" style="color: #D4AF37; text-decoration: none;">Dreamland (EN)</a> |
+    <a href="https://mustafiz330352-sys.github.io/dreamland-tours-bn/" style="color: #D4AF37; text-decoration: none;">ড্রিমল্যান্ড (বাংলা)</a>
+  </div>
+</div>
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="glass-nav sticky top-0 z-40 border-b border-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainView('marketplace')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-amber-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <i data-lucide="building-2" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight">AetherEstates<span class="text-amber-400">.ai</span></span>
+            <span class="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-widest bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-full">Rental & Leasing OS</span>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+          <button id="btn-view-marketplace" onclick="switchMainView('marketplace')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Property Portal</span>
+          </button>
+          <button id="btn-view-admin" onclick="switchMainView('admin')" class="flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Admin & Sales OS</span>
+            <span id="nav-badge-count" class="bg-amber-400 text-slate-950 text-xs font-bold px-1.5 py-0.2 rounded-full">6</span>
+          </button>
+        </div>
+
+        <!-- AI Assistant Trigger -->
+        <button onclick="toggleAIChat()" class="hidden md:flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl transition shadow-lg shadow-amber-500/20">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>AI Leasing Agent</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CLIENT PROPERTY MARKETPLACE & BOOKING PORTAL                  -->
+  <!-- ===================================================================== -->
+  <div id="view-marketplace" class="block">
+    <!-- Colorful Hero Section -->
+    <section class="gradient-hero text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-amber-400 via-pink-500 to-transparent"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 relative z-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold mb-4">
+            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+            AI-Powered Instant Leasing, Smart Tours & Zero-Friction Contracts
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+            Discover Vibrant Spaces for <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-300 to-indigo-300">Modern Living & Enterprise</span>
+          </h1>
+          <p class="text-slate-300 text-lg mb-8">
+            Browse verified luxury apartments, commercial hubs, and waterfront villas. Book a private viewing or lock in your lease online in 60 seconds.
+          </p>
+        </div>
+
+        <!-- Interactive Search & Filter Bar -->
+        <div class="bg-white rounded-2xl p-3 shadow-2xl grid grid-cols-1 md:grid-cols-4 gap-3 text-slate-800">
+          <div class="flex items-center gap-3 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200">
+            <i data-lucide="search" class="w-5 h-5 text-indigo-500"></i>
+            <input id="search-input" type="text" oninput="filterProperties()" placeholder="Search city, tower, or title..." class="bg-transparent w-full text-sm font-medium focus:outline-none" />
+          </div>
+          <div class="flex items-center gap-3 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200">
+            <i data-lucide="home" class="w-5 h-5 text-purple-500"></i>
+            <select id="type-filter" onchange="filterProperties()" class="bg-transparent w-full text-sm font-medium focus:outline-none">
+              <option value="All">All Property Types</option>
+              <option value="Apartment">Luxury Apartment</option>
+              <option value="Penthouse">Sky Penthouse</option>
+              <option value="Commercial">Commercial Office</option>
+              <option value="Villa">Signature Villa</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3 px-3 py-2 bg-slate-50 rounded-xl border border-slate-200">
+            <i data-lucide="dollar-sign" class="w-5 h-5 text-emerald-500"></i>
+            <select id="price-filter" onchange="filterProperties()" class="bg-transparent w-full text-sm font-medium focus:outline-none">
+              <option value="999999">Any Monthly Budget</option>
+              <option value="3000">Up to $3,000 / mo</option>
+              <option value="6000">Up to $6,000 / mo</option>
+              <option value="12000">Up to $12,000 / mo</option>
+            </select>
+          </div>
+          <button onclick="filterProperties()" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white font-bold rounded-xl py-3 px-6 text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/30 transition">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>Find Properties</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Property Cards Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Featured Rental & Lease Listings</h2>
+          <p class="text-sm text-slate-500">Click "Book Tour / Lease" on any property to add directly to the live Booking Calendar & Orders OS.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <span class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-700">● Instant Lease Ready</span>
+          <span class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800">★ AI Verified Yield</span>
+        </div>
+      </div>
+
+      <div id="property-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: EXECUTIVE ADMIN, BOOKING CALENDAR, ANALYTICS & FINANCE SUITE  -->
+  <!-- ===================================================================== -->
+  <div id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Top Executive Header & Quick KPIs -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Leasing Operations & Revenue Command Center</h1>
+        <p class="text-sm text-slate-500">Real-time synchronization across property bookings, lease orders, sales analytics, and financial ledger.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openBookingModal(properties[0].id)" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-md">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>New Manual Booking</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Colorful KPI Stat Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-2xl p-5 text-white shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Total Lease Revenue</span>
+          <div class="p-2 bg-white/15 rounded-lg"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+        </div>
+        <div id="kpi-revenue" class="text-3xl font-extrabold">$148,500</div>
+        <div class="text-xs text-indigo-100 mt-2 flex items-center gap-1">
+          <span class="bg-emerald-400/20 text-emerald-200 px-1.5 py-0.5 rounded font-bold">+18.4%</span> vs last month
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-emerald-500 to-teal-700 rounded-2xl p-5 text-white shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Active Bookings & Orders</span>
+          <div class="p-2 bg-white/15 rounded-lg"><i data-lucide="calendar-check" class="w-5 h-5"></i></div>
+        </div>
+        <div id="kpi-bookings" class="text-3xl font-extrabold">24</div>
+        <div class="text-xs text-emerald-100 mt-2 flex items-center gap-1">
+          <span class="bg-white/20 px-1.5 py-0.5 rounded font-bold">94.2%</span> Portfolio Occupancy
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-5 text-white shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-100">Pending Escrows & Deposits</span>
+          <div class="p-2 bg-white/15 rounded-lg"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+        </div>
+        <div id="kpi-escrow" class="text-3xl font-extrabold">$34,200</div>
+        <div class="text-xs text-amber-100 mt-2">Cleared within 24h via Automated ACH</div>
+      </div>
+
+      <div class="bg-gradient-to-br from-purple-600 to-pink-600 rounded-2xl p-5 text-white shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-purple-100">AI Conversion Rate</span>
+          <div class="p-2 bg-white/15 rounded-lg"><i data-lucide="bot" class="w-5 h-5"></i></div>
+        </div>
+        <div class="text-3xl font-extrabold">41.8%</div>
+        <div class="text-xs text-purple-100 mt-2">68 tours scheduled by AI Agent</div>
+      </div>
+    </div>
+
+    <!-- Admin Sub-Navigation Tabs -->
+    <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 mb-6">
+      <button onclick="switchAdminTab('calendar')" id="tab-calendar" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white flex items-center gap-2">
+        <i data-lucide="calendar" class="w-4 h-4 text-amber-400"></i> Booking Calendar & Sales
+      </button>
+      <button onclick="switchAdminTab('orders')" id="tab-orders" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2">
+        <i data-lucide="clipboard-list" class="w-4 h-4 text-indigo-500"></i> Booking List & Orders
+      </button>
+      <button onclick="switchAdminTab('analytics')" id="tab-analytics" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-500"></i> Sales Overview & Analytics
+      </button>
+      <button onclick="switchAdminTab('finance')" id="tab-finance" class="admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2">
+        <i data-lucide="credit-card" class="w-4 h-4 text-pink-500"></i> Payment & Finance
+      </button>
+    </div>
+
+    <!-- TAB 1: BOOKING CALENDAR WITH DAILY SALES -->
+    <div id="panel-calendar" class="admin-panel grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">December 2026 — Property Booking & Sales Calendar</h3>
+            <p class="text-xs text-slate-500">Click any highlighted date to inspect scheduled viewings, lease signings, and daily revenue.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-semibold">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> Lease Order</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Property Tour</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-400 mb-2">
+          <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-2">
+          <!-- Calendar days rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Daily Agenda & Sales Side Panel -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-indigo-600">Selected Date Schedule</span>
+              <h4 id="selected-date-label" class="text-xl font-extrabold text-slate-900">Dec 12, 2026</h4>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block">Daily Sales</span>
+              <span id="selected-date-sales" class="text-lg font-extrabold text-emerald-600">$8,400</span>
+            </div>
+          </div>
+          <div id="day-events-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 bg-slate-50 p-4 rounded-xl">
+          <div class="text-xs font-bold text-slate-700 mb-1">AI Calendar Optimization Tip</div>
+          <p class="text-xs text-slate-500">Fridays between 2:00 PM – 5:00 PM show a 32% higher lease closing rate for Penthouse & Commercial units.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: BOOKING LIST & LEASE ORDERS -->
+    <div id="panel-orders" class="admin-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Booking List & Active Lease Orders</h3>
+          <p class="text-xs text-slate-500">Manage incoming tour reservations, verify tenant KYC, and convert bookings to paid lease orders.</p>
+        </div>
+        <div class="flex gap-2">
+          <select id="order-status-filter" onchange="renderOrdersTable()" class="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2 bg-slate-50">
+            <option value="All">All Statuses</option>
+            <option value="Active Lease">Active Lease (Paid)</option>
+            <option value="Confirmed Tour">Confirmed Tour</option>
+            <option value="Pending Approval">Pending Approval</option>
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
+              <th class="py-3.5 px-5 font-bold">Order ID</th>
+              <th class="py-3.5 px-5 font-bold">Client & Contact</th>
+              <th class="py-3.5 px-5 font-bold">Property Unit</th>
+              <th class="py-3.5 px-5 font-bold">Date & Duration</th>
+              <th class="py-3.5 px-5 font-bold">Order Value</th>
+              <th class="py-3.5 px-5 font-bold">Status</th>
+              <th class="py-3.5 px-5 font-bold text-right">Quick Action</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body" class="divide-y divide-slate-100 text-sm">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: SALES OVERVIEW & BOOKING ANALYTICS -->
+    <div id="panel-analytics" class="admin-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Sales Overview: Monthly Lease & Rental Revenue</h3>
+              <p class="text-xs text-slate-500">Comparison of closed lease contracts vs. projected monthly targets ($ USD)</p>
+            </div>
+            <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full">+24.6% YoY Growth</span>
+          </div>
+          <div class="h-72">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-1">Booking Mix by Category</h3>
+          <p class="text-xs text-slate-500 mb-4">Distribution across residential & commercial inventory</p>
+          <div class="h-56 flex items-center justify-center">
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div class="mt-4 space-y-2 text-xs">
+            <div class="flex justify-between font-semibold"><span>Luxury Apartments</span><span class="text-indigo-600">42%</span></div>
+            <div class="flex justify-between font-semibold"><span>Commercial Offices</span><span class="text-emerald-600">28%</span></div>
+            <div class="flex justify-between font-semibold"><span>Penthouses & Villas</span><span class="text-amber-600">30%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PAYMENT & FINANCE LEDGER -->
+    <div id="panel-finance" class="admin-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold text-slate-400 uppercase">Collected Rent (MTD)</span>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">$114,300.00</div>
+          <p class="text-xs text-slate-500 mt-1">38 invoices settled via Stripe & Wire</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold text-slate-400 uppercase">Security Deposits Held</span>
+          <div class="text-2xl font-extrabold text-indigo-600 mt-1">$68,500.00</div>
+          <p class="text-xs text-slate-500 mt-1">Protected in segregated escrow account</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-bold text-slate-400 uppercase">Overdue / Pending Invoices</span>
+          <div class="text-2xl font-extrabold text-rose-600 mt-1">$4,200.00</div>
+          <p class="text-xs text-slate-500 mt-1">2 automated AI payment reminders sent</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Financial Transactions & Rent Invoices</h3>
+            <p class="text-xs text-slate-500">Live payment gateway status, lease deposits, and commission payouts.</p>
+          </div>
+          <button onclick="alert('CSV Financial Statement exported!')" class="text-xs font-bold bg-slate-900 text-white px-4 py-2 rounded-xl hover:bg-slate-800">
+            Export Ledger CSV
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-5 font-bold">Invoice #</th>
+                <th class="py-3.5 px-5 font-bold">Tenant / Payer</th>
+                <th class="py-3.5 px-5 font-bold">Payment Type</th>
+                <th class="py-3.5 px-5 font-bold">Method</th>
+                <th class="py-3.5 px-5 font-bold">Amount</th>
+                <th class="py-3.5 px-5 font-bold">Status</th>
+              </tr>
+            </thead>
+            <tbody id="finance-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BOOKING & LEASE MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="bg-gradient-to-r from-indigo-600 to-purple-700 p-6 text-white flex items-center justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-indigo-200">Instant Reservation & Lease</span>
+          <h3 id="modal-prop-title" class="text-xl font-extrabold">Property Name</h3>
+        </div>
+        <button onclick="closeBookingModal()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitBooking(event)" class="p-6 space-y-4">
+        <input type="hidden" id="modal-prop-id" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Booking Type</label>
+          <select id="modal-booking-type" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+            <option value="Active Lease">Direct Lease Order (1st Month + Deposit)</option>
+            <option value="Confirmed Tour">Schedule Private In-Person / VR Tour</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name</label>
+            <input id="modal-client-name" required type="text" placeholder="e.g., Sarah Jenkins" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email / Phone</label>
+            <input id="modal-client-contact" required type="text" placeholder="sarah@company.com" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Date (Dec 2026)</label>
+            <input id="modal-date" required type="date" value="2026-12-12" min="2026-12-01" max="2026-12-31" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Lease Term</label>
+            <select id="modal-term" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="12 Months">12 Months Standard</option>
+              <option value="24 Months">24 Months Corporate (-5%)</option>
+              <option value="6 Months">6 Months Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-600">Monthly Rate / Estimated Order:</span>
+          <span id="modal-price-display" class="text-lg font-extrabold text-indigo-600">$4,200/mo</span>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-bold py-3 rounded-xl shadow-lg transition">
+          Confirm & Sync to Calendar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING AI LEASING CONCIERGE WIDGET                                  -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <!-- Chat Window -->
+    <div id="ai-chat-window" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 p-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-sm font-extrabold flex items-center gap-1.5">
+              Aether AI Concierge
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            </div>
+            <div class="text-[11px] text-indigo-200">Leasing, Yield & Booking Assistant</div>
+          </div>
+        </div>
+        <button onclick="toggleAIChat()" class="text-slate-300 hover:text-white">
+          <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="ai-chat-messages" class="p-4 h-72 overflow-y-auto space-y-3 bg-slate-50 text-xs">
+        <div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm text-slate-700">
+          👋 Hi! I'm your <strong>AetherEstates AI Leasing Agent</strong>. Ask me to find rentals under a specific budget, calculate security deposits, or summarize December sales!
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+        <button onclick="sendQuickPrompt('Best luxury apartment under $4,500?')" class="whitespace-nowrap text-[11px] font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full hover:bg-indigo-100">Under $4,500</button>
+        <button onclick="sendQuickPrompt('Show commercial office spaces')" class="whitespace-nowrap text-[11px] font-semibold bg-purple-50 text-purple-700 px-2.5 py-1 rounded-full hover:bg-purple-100">Commercial Offices</button>
+        <button onclick="sendQuickPrompt('December sales & occupancy summary')" class="whitespace-nowrap text-[11px] font-semibold bg-amber-50 text-amber-800 px-2.5 py-1 rounded-full hover:bg-amber-100">Sales Summary</button>
+      </div>
+
+      <form onsubmit="handleAIChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+        <input id="ai-chat-input" type="text" placeholder="Ask AI about properties, leases..." class="flex-1 text-xs bg-slate-100 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white p-2.5 rounded-xl">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button onclick="toggleAIChat()" class="ml-auto flex items-center gap-2 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold px-5 py-3.5 rounded-full shadow-2xl hover:scale-105 transition">
+      <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+      <span class="text-sm">Ask AI Agent</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. SAMPLE PROPERTY DATA
+    const properties = [
+      {
+        id: 'PROP-101',
+        title: 'Azure Skyglass Penthouse',
+        location: 'Downtown Financial District',
+        type: 'Penthouse',
+        price: 8500,
+        beds: 3,
+        baths: 3.5,
+        sqft: 2850,
+        badge: 'AI Top Pick',
+        badgeColor: 'bg-amber-400 text-slate-950',
+        image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'PROP-102',
+        title: 'The Lumina Residences',
+        location: 'Marina Bay Waterfront',
+        type: 'Apartment',
+        price: 3800,
+        beds: 2,
+        baths: 2,
+        sqft: 1420,
+        badge: 'Instant Lease',
+        badgeColor: 'bg-emerald-500 text-white',
+        image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'PROP-103',
+        title: 'Nexus Tech Tower — Floor 14',
+        location: 'Innovation Corridor',
+        type: 'Commercial',
+        price: 11200,
+        beds: 8,
+        baths: 4,
+        sqft: 5200,
+        badge: 'Enterprise Ready',
+        badgeColor: 'bg-indigo-600 text-white',
+        image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'PROP-104',
+        title: 'Villa Solis Botanical Estate',
+        location: 'Beverly Hills North',
+        type: 'Villa',
+        price: 9800,
+        beds: 4,
+        baths: 4.5,
+        sqft: 3900,
+        badge: 'Smart Home AI',
+        badgeColor: 'bg-purple-600 text-white',
+        image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'PROP-105',
+        title: 'Velvet Lofts & Studio Hub',
+        location: 'Arts & Design District',
+        type: 'Apartment',
+        price: 2750,
+        beds: 1,
+        baths: 1.5,
+        sqft: 980,
+        badge: 'High Demand',
+        badgeColor: 'bg-pink-600 text-white',
+        image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'PROP-106',
+        title: 'Apex Retail & Flagship Atrium',
+        location: 'Grand Boulevard',
+        type: 'Commercial',
+        price: 6400,
+        beds: 4,
+        baths: 2,
+        sqft: 2400,
+        badge: 'Prime Footfall',
+        badgeColor: 'bg-teal-600 text-white',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    // 2. BOOKINGS & ORDERS STATE
+    let orders = [
+      { id: 'ORD-8821', client: 'Marcus Vance', contact: 'marcus@vancecap.io', property: 'Azure Skyglass Penthouse', day: 12, date: '2026-12-12', term: '12 Months', amount: 8500, status: 'Active Lease' },
+      { id: 'ORD-8822', client: 'Elena Rostova', contact: 'elena.r@designhub.com', property: 'The Lumina Residences', day: 12, date: '2026-12-12', term: '12 Months', amount: 3800, status: 'Confirmed Tour' },
+      { id: 'ORD-8823', client: 'CloudScale Systems', contact: 'ops@cloudscale.ai', property: 'Nexus Tech Tower — Floor 14', day: 15, date: '2026-12-15', term: '24 Months', amount: 11200, status: 'Active Lease' },
+      { id: 'ORD-8824', client: 'Dr. Aris Thorne', contact: 'athorne@medgroup.org', property: 'Villa Solis Botanical Estate', day: 18, date: '2026-12-18', term: '12 Months', amount: 9800, status: 'Pending Approval' },
+      { id: 'ORD-8825', client: 'Sophia Chen', contact: 'sophia@chenstudio.co', property: 'Velvet Lofts & Studio Hub', day: 22, date: '2026-12-22', term: '6 Months', amount: 2750, status: 'Active Lease' },
+      { id: 'ORD-8826', client: 'Luxe Brew Roasters', contact: 'hello@luxebrew.com', property: 'Apex Retail & Flagship Atrium', day: 26, date: '2026-12-26', term: '24 Months', amount: 6400, status: 'Confirmed Tour' }
+    ];
+
+    // 3. FINANCIAL LEDGER STATE
+    let transactions = [
+      { inv: 'INV-2026-091', payer: 'Marcus Vance', type: '1st Month Rent + Security Deposit', method: 'Stripe ACH', amount: 17000, status: 'Paid' },
+      { inv: 'INV-2026-092', payer: 'CloudScale Systems', type: 'Corporate Lease Retainer', method: 'Wire Transfer', amount: 22400, status: 'Paid' },
+      { inv: 'INV-2026-093', payer: 'Sophia Chen', type: 'Monthly Lease Payment', method: 'Credit Card', amount: 2750, status: 'Paid' },
+      { inv: 'INV-2026-094', payer: 'Dr. Aris Thorne', type: 'Escrow Holding Deposit', method: 'Pending Wire', amount: 4200, status: 'Pending' }
+    ];
+
+    let selectedCalendarDay = 12;
+
+    // RENDER PROPERTY CARDS
+    function renderProperties(list = properties) {
+      const grid = document.getElementById('property-grid');
+      grid.innerHTML = list.map(p => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
+              <span class="absolute top-3.5 left-3.5 ${p.badgeColor} text-xs font-extrabold px-3 py-1 rounded-full shadow">
+                ${p.badge}
+              </span>
+              <span class="absolute bottom-3.5 right-3.5 bg-slate-950/85 backdrop-blur text-white text-sm font-extrabold px-3.5 py-1.5 rounded-xl">
+                $${p.price.toLocaleString()}<span class="text-xs font-normal text-slate-300">/mo</span>
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">${p.type} • ${p.location}</div>
+              <h3 class="text-xl font-extrabold text-slate-900 mb-3">${p.title}</h3>
+              <div class="flex items-center gap-4 text-xs font-semibold text-slate-500 border-t border-slate-100 pt-3">
+                <span class="flex items-center gap-1"><i data-lucide="bed-double" class="w-4 h-4 text-indigo-500"></i> ${p.beds} Rooms</span>
+                <span class="flex items-center gap-1"><i data-lucide="bath" class="w-4 h-4 text-purple-500"></i> ${p.baths} Baths</span>
+                <span class="flex items-center gap-1"><i data-lucide="maximize-2" class="w-4 h-4 text-emerald-500"></i> ${p.sqft} sqft</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 flex gap-2">
+            <button onclick="openBookingModal('${p.id}')" class="flex-1 bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+              <i data-lucide="calendar-plus" class="w-4 h-4 text-amber-400"></i>
+              <span>Book Tour / Lease</span>
+            </button>
+            <button onclick="askAIAboutProperty('${p.title}', ${p.price})" class="p-3 rounded-xl border border-slate-200 hover:bg-indigo-50 text-indigo-600 transition" title="Ask AI about this property">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterProperties() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const type = document.getElementById('type-filter').value;
+      const maxPrice = Number(document.getElementById('price-filter').value);
+
+      const filtered = properties.filter(p => {
+        const matchesQuery = p.title.toLowerCase().includes(q) || p.location.toLowerCase().includes(q);
+        const matchesType = type === 'All' || p.type === type;
+        const matchesPrice = p.price <= maxPrice;
+        return matchesQuery && matchesType && matchesPrice;
+      });
+      renderProperties(filtered);
+    }
+
+    // VIEW & TAB SWITCHING
+    function switchMainView(view) {
+      const marketEl = document.getElementById('view-marketplace');
+      const adminEl = document.getElementById('view-admin');
+      const btnMarket = document.getElementById('btn-view-marketplace');
+      const btnAdmin = document.getElementById('btn-view-admin');
+
+      if (view === 'marketplace') {
+        marketEl.classList.remove('hidden');
+        adminEl.classList.add('hidden');
+        btnMarket.className = 'flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow';
+        btnAdmin.className = 'flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all';
+      } else {
+        marketEl.classList.add('hidden');
+        adminEl.classList.remove('hidden');
+        btnAdmin.className = 'flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow';
+        btnMarket.className = 'flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all';
+        renderCalendar();
+        renderOrdersTable();
+        renderFinanceTable();
+        initCharts();
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab').forEach(t => {
+        t.className = 'admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center gap-2';
+      });
+      document.getElementById(`tab-${tabName}`).className = 'admin-tab px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white flex items-center gap-2';
+
+      if (tabName === 'analytics') initCharts();
+    }
+
+    // CALENDAR RENDERING
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      // Dec 2026 starts on Tuesday (offset 2 empty cells)
+      let html = `<div></div><div></div>`;
+      for (let day = 1; day <= 31; day++) {
+        const dayOrders = orders.filter(o => o.day === day);
+        const dayTotal = dayOrders.reduce((sum, o) => sum + o.amount, 0);
+        const isSelected = day === selectedCalendarDay;
+
+        html += `
+          <div onclick="selectCalendarDay(${day})" class="cursor-pointer min-h-[76px] p-2 rounded-xl border transition flex flex-col justify-between ${
+            isSelected ? 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-500/20' : 'border-slate-200 hover:border-indigo-300 bg-white'
+          }">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold ${isSelected ? 'text-indigo-700' : 'text-slate-700'}">${day}</span>
+              ${dayOrders.length > 0 ? `<span class="w-2 h-2 rounded-full ${dayOrders.some(o => o.status === 'Active Lease') ? 'bg-indigo-600' : 'bg-amber-400'}"></span>` : ''}
+            </div>
+            ${dayTotal > 0 ? `
+              <div class="mt-1">
+                <div class="text-[10px] font-extrabold text-emerald-600">$${(dayTotal/1000).toFixed(1)}k</div>
+                <div class="text-[9px] text-slate-500 truncate">${dayOrders.length} event(s)</div>
+              </div>
+            ` : `<div class="text-[9px] text-slate-300">Open</div>`}
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+      updateSelectedDayPanel();
+    }
+
+    function selectCalendarDay(day) {
+      selectedCalendarDay = day;
+      renderCalendar();
+    }
+
+    function updateSelectedDayPanel() {
+      document.getElementById('selected-date-label').textContent = `Dec ${selectedCalendarDay}, 2026`;
+      const dayOrders = orders.filter(o => o.day === selectedCalendarDay);
+      const total = dayOrders.reduce((s, o) => s + o.amount, 0);
+      document.getElementById('selected-date-sales').textContent = `$${total.toLocaleString()}`;
+
+      const listEl = document.getElementById('day-events-list');
+      if (dayOrders.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-400 py-6 text-center bg-slate-50 rounded-xl">No bookings scheduled for Dec ${selectedCalendarDay}.</div>`;
+        return;
+      }
+      listEl.innerHTML = dayOrders.map(o => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-extrabold text-slate-900">${o.property}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              o.status === 'Active Lease' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
+            }">${o.status}</span>
+          </div>
+          <div class="text-xs text-slate-600">Client: <strong>${o.client}</strong> (${o.term})</div>
+          <div class="text-xs font-bold text-indigo-600 mt-1">Value: $${o.amount.toLocaleString()}</div>
+        </div>
+      `).join('');
+    }
+
+    // ORDERS TABLE RENDERING
+    function renderOrdersTable() {
+      const filter = document.getElementById('order-status-filter').value;
+      const filtered = filter === 'All' ? orders : orders.filter(o => o.status === filter);
+
+      document.getElementById('orders-table-body').innerHTML = filtered.map(o => {
+        const badgeStyle = o.status === 'Active Lease'
+          ? 'bg-emerald-100 text-emerald-700'
+          : o.status === 'Confirmed Tour'
+          ? 'bg-indigo-100 text-indigo-700'
+          : 'bg-amber-100 text-amber-800';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-4 px-5 font-extrabold text-indigo-600 text-xs">${o.id}</td>
+            <td class="py-4 px-5">
+              <div class="font-bold text-slate-900">${o.client}</div>
+              <div class="text-xs text-slate-400">${o.contact}</div>
+            </td>
+            <td class="py-4 px-5 font-semibold text-slate-700">${o.property}</td>
+            <td class="py-4 px-5 text-xs text-slate-600">${o.date} • <span class="font-bold">${o.term}</span></td>
+            <td class="py-4 px-5 font-extrabold text-slate-900">$${o.amount.toLocaleString()}</td>
+            <td class="py-4 px-5">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeStyle}">${o.status}</span>
+            </td>
+            <td class="py-4 px-5 text-right">
+              ${o.status !== 'Active Lease' ? `
+                <button onclick="convertOrderToLease('${o.id}')" class="text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg">
+                  Convert to Lease
+                </button>
+              ` : `<span class="text-xs font-bold text-slate-400">Settled ✓</span>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function convertOrderToLease(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = 'Active Lease';
+        transactions.unshift({
+          inv: `INV-2026-${Math.floor(100 + Math.random() * 900)}`,
+          payer: order.client,
+          type: `Lease Activation (${order.property})`,
+          method: 'Instant Portal Pay',
+          amount: order.amount,
+          status: 'Paid'
+        });
+        renderOrdersTable();
+        renderFinanceTable();
+        renderCalendar();
+      }
+    }
+
+    // FINANCE TABLE RENDERING
+    function renderFinanceTable() {
+      document.getElementById('finance-table-body').innerHTML = transactions.map(t => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-4 px-5 font-extrabold text-slate-800 text-xs">${t.inv}</td>
+          <td class="py-4 px-5 font-bold text-slate-900">${t.payer}</td>
+          <td class="py-4 px-5 text-xs text-slate-600">${t.type}</td>
+          <td class="py-4 px-5 text-xs font-semibold text-slate-500">${t.method}</td>
+          <td class="py-4 px-5 font-extrabold text-emerald-600">$${t.amount.toLocaleString()}</td>
+          <td class="py-4 px-5">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+              t.status === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'
+            }">${t.status}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // MODAL BOOKING FLOW
+    function openBookingModal(propId) {
+      const prop = properties.find(p => p.id === propId) || properties[0];
+      document.getElementById('modal-prop-id').value = prop.id;
+      document.getElementById('modal-prop-title').textContent = prop.title;
+      document.getElementById('modal-price-display').textContent = `$${prop.price.toLocaleString()}/mo`;
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const propId = document.getElementById('modal-prop-id').value;
+      const prop = properties.find(p => p.id === propId);
+      const status = document.getElementById('modal-booking-type').value;
+      const client = document.getElementById('modal-client-name').value;
+      const contact = document.getElementById('modal-client-contact').value;
+      const dateStr = document.getElementById('modal-date').value;
+      const term = document.getElementById('modal-term').value;
+      const dayNum = parseInt(dateStr.split('-')[2], 10) || 12;
+
+      const newOrder = {
+        id: `ORD-${Math.floor(8830 + Math.random() * 900)}`,
+        client,
+        contact,
+        property: prop.title,
+        day: dayNum,
+        date: dateStr,
+        term,
+        amount: prop.price,
+        status
+      };
+
+      orders.unshift(newOrder);
+      if (status === 'Active Lease') {
+        transactions.unshift({
+          inv: `INV-2026-${Math.floor(100 + Math.random() * 899)}`,
+          payer: client,
+          type: `First Month Lease — ${prop.title}`,
+          method: 'Online Card / ACH',
+          amount: prop.price,
+          status: 'Paid'
+        });
+      }
+
+      document.getElementById('nav-badge-count').textContent = orders.length;
+      document.getElementById('kpi-bookings').textContent = 18 + orders.length;
+      selectedCalendarDay = dayNum;
+
+      closeBookingModal();
+      switchMainView('admin');
+      switchAdminTab('calendar');
+    }
+
+    // CHARTS INITIALIZATION
+    let chartsInitialized = false;
+    function initCharts() {
+      if (chartsInitialized) return;
+      chartsInitialized = true;
+
+      const ctxRev = document.getElementById('revenueChart').getContext('2d');
+      new Chart(ctxRev, {
+        type: 'bar',
+        data: {
+          labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [
+            {
+              label: 'Closed Lease Sales ($)',
+              data: [92000, 108000, 115000, 129000, 136000, 148500],
+              backgroundColor: '#4f46e5',
+              borderRadius: 8
+            },
+            {
+              label: 'Monthly Target ($)',
+              data: [90000, 100000, 110000, 120000, 130000, 140000],
+              backgroundColor: '#f59e0b',
+              borderRadius: 8
+            }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      const ctxCat = document.getElementById('categoryChart').getContext('2d');
+      new Chart(ctxCat, {
+        type: 'doughnut',
+        data: {
+          labels: ['Apartments', 'Commercial', 'Penthouses & Villas'],
+          datasets: [{
+            data: [42, 28, 30],
+            backgroundColor: ['#4f46e5', '#10b981', '#f59e0b'],
+            borderWidth: 0
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '70%' }
+      });
+    }
+
+    // AI AGENT INTERACTIVE LOGIC
+    function toggleAIChat() {
+      document.getElementById('ai-chat-window').classList.toggle('hidden');
+    }
+
+    function askAIAboutProperty(title, price) {
+      document.getElementById('ai-chat-window').classList.remove('hidden');
+      sendQuickPrompt(`Tell me lease terms & deposit for ${title} ($${price}/mo)`);
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('ai-chat-input').value = text;
+      handleAIChatSubmit(new Event('submit'));
+    }
+
+    function handleAIChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      const userMsg = input.value.trim();
+      if (!userMsg) return;
+
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML += `<div class="ml-auto max-w-[85%] bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm">${userMsg}</div>`;
+      input.value = '';
+
+      setTimeout(() => {
+        const q = userMsg.toLowerCase();
+        let reply = '';
+        if (q.includes('4,500') || q.includes('4500') || q.includes('budget')) {
+          reply = `I found <strong>2 great options under $4,500/mo</strong>:<br>• <strong>The Lumina Residences</strong> ($3,800/mo — Marina Bay)<br>• <strong>Velvet Lofts & Studio Hub</strong> ($2,750/mo — Arts District)<br>Click "Book Tour / Lease" on either card to lock in a viewing!`;
+        } else if (q.includes('commercial') || q.includes('office')) {
+          reply = `We have <strong>2 prime commercial spaces</strong> available:<br>• <strong>Nexus Tech Tower Floor 14</strong> ($11,200/mo, 5,200 sqft)<br>• <strong>Apex Retail & Flagship Atrium</strong> ($6,400/mo, 2,400 sqft).<br>24-month corporate leases include a 5% discount.`;
+        } else if (q.includes('sales') || q.includes('summary') || q.includes('december')) {
+          reply = `📊 <strong>December 2026 Snapshot:</strong><br>• Total Lease Revenue: <strong>$148,500</strong> (+18.4% MoM)<br>• Portfolio Occupancy: <strong>94.2%</strong><br>• Active Orders: <strong>${orders.length}</strong> scheduled across the calendar.`;
+        } else {
+          reply = `For that property, standard terms require <strong>1st month's rent + 1-month refundable escrow deposit</strong>. I can fast-track digital lease signing or schedule a tour right now—just click <em>Book Tour / Lease</em>!`;
+        }
+        box.innerHTML += `<div class="bg-white border border-slate-200 p-3 rounded-2xl rounded-tl-none shadow-sm text-slate-700">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 350);
+    }
+
+    // INITIALIZE ON LOAD
+    renderProperties();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
